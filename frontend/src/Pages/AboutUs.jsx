@@ -5,7 +5,11 @@ const AboutUs = () => {
   return (
     <>
       <Hero
-        title={"Learn More About Us | ZeeCare Medical Institute"}
+        badge={"About SmartCare AI"}
+        title={"Learn More About Us | SmartCare AI"}
+        description={
+          "We're reimagining how patients find care — pairing experienced doctors with AI-driven guidance so you can get booked with the right specialist faster, without the guesswork."
+        }
         imageUrl={"/about.png"}
       />
       <Biography imageUrl={"/whoweare.png"} />

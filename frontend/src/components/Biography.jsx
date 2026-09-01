@@ -1,36 +1,48 @@
 import React from "react";
+import { FaCircleCheck } from "react-icons/fa6";
 
-const Biography = ({imageUrl}) => {
+const highlights = [
+  "24/7 Emergency & Critical Care",
+  "Certified & Experienced Specialists",
+  "AI-Powered Doctor Recommendations",
+  "Personalized, Patient-First Approach",
+];
+
+const Biography = ({ imageUrl }) => {
   return (
     <>
       <div className="container biography">
         <div className="banner">
-          <img src={imageUrl} alt="whoweare" />
+          <div className="biography-image-frame">
+            <img src={imageUrl} alt="whoweare" />
+          </div>
         </div>
         <div className="banner">
-          <p>Biography</p>
+          <p className="biography-eyebrow">Biography</p>
           <h3>Who We Are</h3>
           <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Ducimus
-            blanditiis sequi aperiam. Debitis fugiat harum ex maxime illo
-            consequatur mollitia voluptatem omnis nihil nesciunt beatae esse
-            ipsam, sapiente totam aspernatur porro ducimus aperiam nisi. Ex
-            magnam voluptatum consectetur reprehenderit fugiat recusandae aut
-            similique illum natus velit, praesentium nostrum nesciunt. Deleniti,
-            nesciunt laboriosam totam iusto!
+            SmartCare AI is committed to delivering compassionate,
+            high-quality healthcare made simple. Our multidisciplinary team of
+            doctors, nurses, and support staff works hand-in-hand with
+            intelligent tools — like our AI Care Guide — to help you find the
+            right specialist, book appointments effortlessly, and track your
+            care every step of the way.
           </p>
-          <p>We are all in 2025!</p>
-          <p>We are working on a MERN STACK PROJECT.</p>
+          <ul className="biography-highlights">
+            {highlights.map((item, index) => (
+              <li key={index}>
+                <FaCircleCheck />
+                {item}
+              </li>
+            ))}
+          </ul>
           <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolores
-            assumenda exercitationem accusamus sit repellendus quo optio dolorum
-            corporis corrupti. Quas similique vel minima veniam tenetur
-            obcaecati atque magni suscipit laboriosam! Veniam vitae minus nihil
-            cupiditate natus provident. Ex illum quasi pariatur odit nisi
-            voluptas illo qui ipsum mollitia. Libero, assumenda?
+            From routine check-ups to specialized care across departments like
+            Cardiology, Neurology, and Pediatrics, we combine modern medical
+            technology with a human touch — because every patient deserves
+            care that feels personal.
           </p>
-          <p>Lorem ipsum dolor sit amet!</p>
-          <p>Coding is fun!</p>
+          <p className="biography-tagline">Your Health, Our Priority.</p>
         </div>
       </div>
     </>

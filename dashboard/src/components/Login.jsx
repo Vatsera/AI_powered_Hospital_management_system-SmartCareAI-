@@ -3,6 +3,7 @@ import { Navigate, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { Context } from "../main";
 import axios from "axios";
+import { FaEnvelope, FaLock, FaShieldHalved } from "react-icons/fa6";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -44,33 +45,47 @@ const Login = () => {
 
   return (
     <>
-      <section className="container form-component">
-        <img src="/logo.png" alt="logo" className="logo" />
-        <h1 className="form-title">WELCOME TO ZEECARE</h1>
-        <p>Only Admins Are Allowed To Access These Resources!</p>
-        <form onSubmit={handleLogin}>
-          <input
-            type="text"
-            placeholder="Email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-          <input
-            type="password"
-            placeholder="Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-          <input
-            type="password"
-            placeholder="Confirm Password"
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
-          />
-          <div style={{ justifyContent: "center", alignItems: "center" }}>
-            <button type="submit">Login</button>
-          </div>
-        </form>
+      <section className="adminLoginPage">
+        <div className="adminLoginCard">
+          <img src="/logo.png" alt="logo" className="logo" />
+          <span className="adminLoginBadge">
+            <FaShieldHalved /> Admin Access
+          </span>
+          <h1 className="form-title">Welcome to SmartCare AI</h1>
+          <p>Only admins are allowed to access these resources.</p>
+          <form onSubmit={handleLogin}>
+            <div className="adminInputGroup">
+              <FaEnvelope className="adminInputIcon" />
+              <input
+                type="text"
+                placeholder="Email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+            </div>
+            <div className="adminInputGroup">
+              <FaLock className="adminInputIcon" />
+              <input
+                type="password"
+                placeholder="Password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+            </div>
+            <div className="adminInputGroup">
+              <FaLock className="adminInputIcon" />
+              <input
+                type="password"
+                placeholder="Confirm Password"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+              />
+            </div>
+            <button type="submit" className="adminLoginBtn">
+              Login
+            </button>
+          </form>
+        </div>
       </section>
     </>
   );

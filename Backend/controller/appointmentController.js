@@ -13,6 +13,7 @@ export const postAppointment = catchAsyncErrors(async (req, res, next) => {
     dob,
     gender,
     appointment_date,
+    timeSlot,
     department,
     doctor_firstName,
     doctor_lastName,
@@ -28,6 +29,7 @@ export const postAppointment = catchAsyncErrors(async (req, res, next) => {
     !dob ||
     !gender ||
     !appointment_date ||
+    !timeSlot ||
     !department ||
     !doctor_firstName ||
     !doctor_lastName ||
@@ -64,6 +66,7 @@ export const postAppointment = catchAsyncErrors(async (req, res, next) => {
     dob,
     gender,
     appointment_date,
+    timeSlot,
     department,
     doctor: {
       firstName: doctor_firstName,
@@ -83,6 +86,13 @@ export const postAppointment = catchAsyncErrors(async (req, res, next) => {
 
 export const getAllAppointments = catchAsyncErrors(async (req, res, next) => {
   const appointments = await Appointment.find();
+  res.status(200).json({
+    success: true,
+    appointments,
+  });
+});
+export const getMyAppointments = catchAsyncErrors(async (req, res, next) => {
+  const appointments = await Appointment.find({ patientId: req.user._id });
   res.status(200).json({
     success: true,
     appointments,

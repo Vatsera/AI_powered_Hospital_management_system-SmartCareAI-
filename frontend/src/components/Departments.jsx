@@ -68,7 +68,12 @@ const Departments = () => {
   return (
     <>
       <div className="container departments">
+        <p className="departments-eyebrow">What We Offer</p>
         <h2>Departments</h2>
+        <p className="departments-subtitle">
+          Explore our specialized departments, each staffed with experienced
+          professionals dedicated to your care.
+        </p>
         <Carousel
           responsive={responsive}
           removeArrowOnDeviceType={[
@@ -77,6 +82,10 @@ const Departments = () => {
             "tablet",
             "mobile",
           ]}
+          infinite={true}
+          autoPlay={true}
+          autoPlaySpeed={2000}
+          pauseOnHover={true}
         >
           {departmentsArray.map((depart, index) => {
             return (

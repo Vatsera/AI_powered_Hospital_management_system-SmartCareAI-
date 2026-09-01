@@ -16,6 +16,7 @@ const AddNewDoctor = () => {
   const [gender, setGender] = useState("");
   const [password, setPassword] = useState("");
   const [doctorDepartment, setDoctorDepartment] = useState("");
+  const [experience, setExperience] = useState("");
   const [docAvatar, setDocAvatar] = useState("");
   const [docAvatarPreview, setDocAvatarPreview] = useState("");
 
@@ -31,6 +32,16 @@ const AddNewDoctor = () => {
     "Physical Therapy",
     "Dermatology",
     "ENT",
+    "General Medicine",
+    "General Surgery",
+    "Gynecology",
+    "Urology",
+    "Gastroenterology",
+    "Psychiatry",
+    "Ophthalmology",
+    "Dentistry",
+    "Pulmonology",
+    "Others",
   ];
 
   const handleAvatar = (e) => {
@@ -56,6 +67,7 @@ const AddNewDoctor = () => {
       formData.append("dob", dob);
       formData.append("gender", gender);
       formData.append("doctorDepartment", doctorDepartment);
+      formData.append("experience", experience);
       formData.append("docAvatar", docAvatar);
       await axios
         .post("http://localhost:4000/api/v1/user/doctor/addnew", formData, {
@@ -74,6 +86,8 @@ const AddNewDoctor = () => {
           setDob("");
           setGender("");
           setPassword("");
+          setDoctorDepartment("");
+          setExperience("");
         });
     } catch (error) {
       toast.error(error.response.data.message);
@@ -165,6 +179,13 @@ const AddNewDoctor = () => {
                   );
                 })}
               </select>
+              <input
+                type="number"
+                placeholder="Years Of Experience"
+                min="0"
+                value={experience}
+                onChange={(e) => setExperience(e.target.value)}
+              />
               <button type="submit">Register New Doctor</button>
             </div>
           </div>

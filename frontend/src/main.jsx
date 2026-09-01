@@ -4,10 +4,12 @@ import App from "./App.jsx";
 
 export const Context = createContext({
   isAuthenticated: false,
+  authChecked: false,
 });
 
 const AppWrapper = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [authChecked, setAuthChecked] = useState(false);
   const [user, setUser] = useState({});
 
   return (
@@ -15,6 +17,8 @@ const AppWrapper = () => {
       value={{
         isAuthenticated,
         setIsAuthenticated,
+        authChecked,
+        setAuthChecked,
         user,
         setUser,
       }}

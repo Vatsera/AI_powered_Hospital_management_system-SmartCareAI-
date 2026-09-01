@@ -1,6 +1,7 @@
 import axios from "axios";
 import React, { useState } from "react";
 import { toast } from "react-toastify";
+import { FaPaperPlane } from "react-icons/fa6";
 
 const MessageForm = () => {
   const [firstName, setFirstName] = useState("");
@@ -37,8 +38,9 @@ const MessageForm = () => {
   return (
     <>
       <div className="container form-component message-form">
+        <p className="message-form-eyebrow">Get In Touch</p>
         <h2>Send Us A Message</h2>
-        <form onSubmit={handleMessage}>
+        <form className="message-form-card" onSubmit={handleMessage}>
           <div>
             <input
               type="text"
@@ -74,7 +76,9 @@ const MessageForm = () => {
             onChange={(e) => setMessage(e.target.value)}
           />
           <div style={{ justifyContent: "center", alignItems: "center" }}>
-            <button type="submit">Send</button>
+            <button type="submit" className="message-form-submit">
+              Send <FaPaperPlane />
+            </button>
           </div>
         </form>
         <img src="/Vector.png" alt="vector" />

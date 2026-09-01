@@ -46,6 +46,21 @@ const Navbar = () => {
             <Link to={"/about"} onClick={() => setShow(!show)}>
               About Us
             </Link>
+            {isAuthenticated && (
+              <Link to={"/dashboard"} onClick={() => setShow(!show)}>
+                Dashboard
+              </Link>
+            )}
+            {isAuthenticated && (
+              <Link to={"/symptom-checker"} onClick={() => setShow(!show)}>
+                AI Care Guide
+              </Link>
+            )}
+            {isAuthenticated && (
+              <Link to={"/report-summarizer"} onClick={() => setShow(!show)}>
+                AI Report Summarizer
+              </Link>
+            )}
           </div>
           {isAuthenticated ? (
             <button className="logoutBtn btn" onClick={handleLogout}>

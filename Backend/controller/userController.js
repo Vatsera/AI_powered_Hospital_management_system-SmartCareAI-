@@ -4,6 +4,8 @@ import ErrorHandler from "..//middlewares/errorMiddleware.js";
 import { generateToken } from "../utils/jwtToken.js";
 import cloudinary from "cloudinary";
 
+
+
 export const patientRegister = catchAsyncErrors(async (req, res, next) => {
   const { firstName, lastName, email, phone, nic, dob, gender, password } =
     req.body;
@@ -122,6 +124,7 @@ export const addNewDoctor = catchAsyncErrors(async (req, res, next) => {
     gender,
     password,
     doctorDepartment,
+    experience,
   } = req.body;
   if (
     !firstName ||
@@ -133,6 +136,8 @@ export const addNewDoctor = catchAsyncErrors(async (req, res, next) => {
     !gender ||
     !password ||
     !doctorDepartment ||
+    experience === undefined ||
+    experience === "" ||
     !docAvatar
   ) {
     return next(new ErrorHandler("Please Fill Full Form!", 400));
@@ -143,6 +148,13 @@ export const addNewDoctor = catchAsyncErrors(async (req, res, next) => {
       new ErrorHandler("Doctor With This Email Already Exists!", 400)
     );
   }
+
+  cloudinary.v2.config({
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+    api_key: process.env.CLOUDINARY_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET,
+  });
+
   const cloudinaryResponse = await cloudinary.uploader.upload(
     docAvatar.tempFilePath
   );
@@ -166,6 +178,7 @@ export const addNewDoctor = catchAsyncErrors(async (req, res, next) => {
     password,
     role: "Doctor",
     doctorDepartment,
+    experience,
     docAvatar: {
       public_id: cloudinaryResponse.public_id,
       url: cloudinaryResponse.secure_url,

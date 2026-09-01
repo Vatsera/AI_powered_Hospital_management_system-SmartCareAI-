@@ -52,6 +52,15 @@ const Doctors = () => {
                     Department: <span>{element.doctorDepartment}</span>
                   </p>
                   <p>
+                    Experience:{" "}
+                    <span>
+                      {element.experience !== undefined &&
+                      element.experience !== null
+                        ? `${element.experience} yrs`
+                        : "N/A"}
+                    </span>
+                  </p>
+                  <p>
                     NIC: <span>{element.nic}</span>
                   </p>
                   <p>

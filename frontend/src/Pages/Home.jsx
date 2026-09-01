@@ -8,10 +8,16 @@ const Home = () => {
   return (
     <>
       <Hero
+        badge={"AI-Powered Healthcare Platform"}
         title={
-          "Welcome to ZeeCare Medical Institute | Your Trusted Healthcare Provider"
+          "Welcome to SmartCare AI | Your Trusted Healthcare Partner"
+        }
+        description={
+          "SmartCare AI brings trusted doctors and smart technology together in one place. Book appointments across 19+ specialties in minutes, describe your symptoms to our AI Care Guide for an instant department and doctor recommendation, and track every appointment's status right from your dashboard — healthcare made simpler, faster, and more personal."
         }
         imageUrl={"/hero.png"}
+        showCtas={true}
+        showStats={true}
       />
       <Biography imageUrl={"/about.png"} />
       <Departments />

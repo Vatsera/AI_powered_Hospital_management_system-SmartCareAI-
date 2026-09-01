@@ -3,11 +3,15 @@ import { Context } from "../main";
 import { Navigate } from "react-router-dom";
 import axios from "axios";
 import { toast } from "react-toastify";
-import { GoCheckCircleFill } from "react-icons/go";
-import { AiFillCloseCircle } from "react-icons/ai";
+
+const formatDate = (dateStr) => {
+  const [year, month, day] = dateStr.substring(0, 10).split("-");
+  return `${day}/${month}/${year}`;
+};
 
 const Dashboard = () => {
   const [appointments, setAppointments] = useState([]);
+  const [doctorCount, setDoctorCount] = useState(0);
 
   useEffect(() => {
     const fetchAppointments = async () => {
@@ -21,7 +25,19 @@ const Dashboard = () => {
         setAppointments([]);
       }
     };
+    const fetchDoctorCount = async () => {
+      try {
+        const { data } = await axios.get(
+          "http://localhost:4000/api/v1/user/doctors",
+          { withCredentials: true }
+        );
+        setDoctorCount(data.doctors.length);
+      } catch (error) {
+        setDoctorCount(0);
+      }
+    };
     fetchAppointments();
+    fetchDoctorCount();
   }, []);
 
   const handleUpdateStatus = async (appointmentId, status) => {
@@ -35,6 +51,26 @@ const Dashboard = () => {
         prevAppointments.map((appointment) =>
           appointment._id === appointmentId
             ? { ...appointment, status }
+            : appointment
+        )
+      );
+      toast.success(data.message);
+    } catch (error) {
+      toast.error(error.response.data.message);
+    }
+  };
+
+  const handleUpdateVisited = async (appointmentId, hasVisited) => {
+    try {
+      const { data } = await axios.put(
+        `http://localhost:4000/api/v1/appointment/update/${appointmentId}`,
+        { hasVisited },
+        { withCredentials: true }
+      );
+      setAppointments((prevAppointments) =>
+        prevAppointments.map((appointment) =>
+          appointment._id === appointmentId
+            ? { ...appointment, hasVisited }
             : appointment
         )
       );
@@ -64,19 +100,19 @@ const Dashboard = () => {
                 </h5>
               </div>
               <p>
-                Lorem ipsum dolor sit, amet consectetur adipisicing elit.
-                Facilis, nam molestias. Eaque molestiae ipsam commodi neque.
-                Assumenda repellendus necessitatibus itaque.
+                Welcome to your admin dashboard. From here you can review and
+                manage patient appointments, and keep track of registered
+                doctors across all departments.
               </p>
             </div>
           </div>
           <div className="secondBox">
             <p>Total Appointments</p>
-            <h3>1500</h3>
+            <h3>{appointments.length}</h3>
           </div>
           <div className="thirdBox">
             <p>Registered Doctors</p>
-            <h3>10</h3>
+            <h3>{doctorCount}</h3>
           </div>
         </div>
         <div className="banner">
@@ -86,6 +122,7 @@ const Dashboard = () => {
               <tr>
                 <th>Patient</th>
                 <th>Date</th>
+                <th>Time Slot</th>
                 <th>Doctor</th>
                 <th>Department</th>
                 <th>Status</th>
@@ -97,7 +134,8 @@ const Dashboard = () => {
                 ? appointments.map((appointment) => (
                     <tr key={appointment._id}>
                       <td>{`${appointment.firstName} ${appointment.lastName}`}</td>
-                      <td>{appointment.appointment_date.substring(0, 16)}</td>
+                      <td>{formatDate(appointment.appointment_date)}</td>
+                      <td>{appointment.timeSlot || "N/A"}</td>
                       <td>{`${appointment.doctor.firstName} ${appointment.doctor.lastName}`}</td>
                       <td>{appointment.department}</td>
                       <td>
@@ -125,7 +163,29 @@ const Dashboard = () => {
                           </option>
                         </select>
                       </td>
-                      <td>{appointment.hasVisited === true ? <GoCheckCircleFill className="green"/> : <AiFillCloseCircle className="red"/>}</td>
+                      <td>
+                        <select
+                          className={
+                            appointment.hasVisited === true
+                              ? "value-accepted"
+                              : "value-rejected"
+                          }
+                          value={appointment.hasVisited === true ? "Yes" : "No"}
+                          onChange={(e) =>
+                            handleUpdateVisited(
+                              appointment._id,
+                              e.target.value === "Yes"
+                            )
+                          }
+                        >
+                          <option value="No" className="value-rejected">
+                            No
+                          </option>
+                          <option value="Yes" className="value-accepted">
+                            Yes
+                          </option>
+                        </select>
+                      </td>
                     </tr>
                   ))
                 : "No Appointments Found!"}

@@ -23,6 +23,7 @@ const userSchema = new mongoose.Schema({
     type: String,
     required: true,
     minlength: [10, "Phone number must contain exact 10 digits"],
+    maxlength: [10, "Phone number must contain exact 10 digits"],
   },
   nic: {
     type: String,
@@ -52,6 +53,10 @@ const userSchema = new mongoose.Schema({
   },
   doctorDepartment: {
     type: String,
+  },
+  experience: {
+    type: Number,
+    min: [0, "Experience cannot be negative"],
   },
   docAvatar: {
     public_id: String,

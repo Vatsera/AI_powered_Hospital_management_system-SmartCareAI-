@@ -12,7 +12,8 @@ const AppointmentForm = () => {
   const [dob, setDob] = useState("");
   const [gender, setGender] = useState("");
   const [appointmentDate, setAppointmentDate] = useState("");
-  const [department, setDepartment] = useState("Pediatrics");
+  const [timeSlot, setTimeSlot] = useState("");
+  const [department, setDepartment] = useState("");
   const [doctorFirstName, setDoctorFirstName] = useState("");
   const [doctorLastName, setDoctorLastName] = useState("");
   const [address, setAddress] = useState("");
@@ -28,6 +29,29 @@ const AppointmentForm = () => {
     "Physical Therapy",
     "Dermatology",
     "ENT",
+    "General Medicine",
+    "General Surgery",
+    "Gynecology",
+    "Urology",
+    "Gastroenterology",
+    "Psychiatry",
+    "Ophthalmology",
+    "Dentistry",
+    "Pulmonology",
+    "Others",
+  ];
+
+  const timeSlotsArray = [
+    "09:00 AM - 10:00 AM",
+    "10:00 AM - 11:00 AM",
+    "11:00 AM - 12:00 PM",
+    "12:00 PM - 01:00 PM",
+    "02:00 PM - 03:00 PM",
+    "03:00 PM - 04:00 PM",
+    "04:00 PM - 05:00 PM",
+    "05:00 PM - 06:00 PM",
+    "06:00 PM - 07:00 PM",
+    "07:00 PM - 08:00 PM",
   ];
 
   const [doctors, setDoctors] = useState([]);
@@ -57,6 +81,7 @@ const AppointmentForm = () => {
           dob,
           gender,
           appointment_date: appointmentDate,
+          timeSlot,
           department,
           doctor_firstName: doctorFirstName,
           doctor_lastName: doctorLastName,
@@ -77,6 +102,7 @@ const AppointmentForm = () => {
         setDob(""),
         setGender(""),
         setAppointmentDate(""),
+        setTimeSlot(""),
         setDepartment(""),
         setDoctorFirstName(""),
         setDoctorLastName(""),
@@ -146,6 +172,17 @@ const AppointmentForm = () => {
               value={appointmentDate}
               onChange={(e) => setAppointmentDate(e.target.value)}
             />
+            <select
+              value={timeSlot}
+              onChange={(e) => setTimeSlot(e.target.value)}
+            >
+              <option value="">Select Time Slot</option>
+              {timeSlotsArray.map((slot, index) => (
+                <option value={slot} key={index}>
+                  {slot}
+                </option>
+              ))}
+            </select>
           </div>
           <div>
             <select
@@ -156,6 +193,7 @@ const AppointmentForm = () => {
                 setDoctorLastName("");
               }}
             >
+              <option value="">Select Department</option>
               {departmentsArray.map((depart, index) => {
                 return (
                   <option value={depart} key={index}>
@@ -182,6 +220,10 @@ const AppointmentForm = () => {
                     key={index}
                   >
                     {doctor.firstName} {doctor.lastName}
+                    {doctor.experience !== undefined &&
+                    doctor.experience !== null
+                      ? ` (${doctor.experience} yrs exp)`
+                      : ""}
                   </option>
                 ))}
             </select> */}
@@ -197,7 +239,16 @@ const AppointmentForm = () => {
               }}
               disabled={!department}
             >
-              <option value="">Select Doctor</option>
+              <option value="">
+                {department ? "Select Doctor" : "Select department first"}
+              </option>
+              {department &&
+                doctors.filter((doctor) => doctor.doctorDepartment === department)
+                  .length === 0 && (
+                  <option value="" disabled>
+                    No doctors available in this department yet
+                  </option>
+                )}
               {doctors
                 .filter((doctor) => doctor.doctorDepartment === department)
                 .map((doctor, index) => (
@@ -209,6 +260,10 @@ const AppointmentForm = () => {
                     })}
                   >
                     {doctor.firstName} {doctor.lastName}
+                    {doctor.experience !== undefined &&
+                    doctor.experience !== null
+                      ? ` (${doctor.experience} yrs exp)`
+                      : ""}
                   </option>
                 ))}
             </select>
