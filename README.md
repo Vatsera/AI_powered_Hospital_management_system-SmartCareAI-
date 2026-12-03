@@ -3,7 +3,7 @@
 A web app for managing a hospital's day-to-day work: patients can register, book
 appointments, and get AI-powered health guidance; admins can manage doctors and
 review appointments. Built with the MERN stack (MongoDB, Express, React,
-Node.js) plus Google's Gemini AI for the smart features.
+Node.js) plus Groq-hosted AI models for the smart features.
 
 ## What this project is made of
 
@@ -35,7 +35,7 @@ The project has **three separate apps** that all talk to one shared backend:
 - **Frontend & Dashboard**: React + Vite
 - **Backend**: Node.js + Express
 - **Database**: MongoDB (via Mongoose)
-- **AI features**: Google Gemini API (`gemini-3.6-flash`)
+- **AI features**: Groq API (`openai/gpt-oss-120b` for text and PDF reports, `qwen/qwen3.8-27b` for report images)
 - **Photo storage**: Cloudinary (for doctor profile photos)
 
 ## Before you start
@@ -44,7 +44,7 @@ You'll need:
 - [Node.js](https://nodejs.org/) installed
 - A MongoDB database (local install, or a free [MongoDB Atlas](https://www.mongodb.com/atlas) cluster)
 - A free [Cloudinary](https://cloudinary.com/) account (for storing doctor photos)
-- A free [Gemini API key](https://aistudio.google.com/apikey) (for the AI features)
+- A free [Groq API key](https://console.groq.com/keys) (for the AI features)
 
 ## Setting up
 
@@ -63,7 +63,10 @@ You'll need:
    CLOUDINARY_CLOUD_NAME=your-cloudinary-cloud-name
    CLOUDINARY_API_KEY=your-cloudinary-api-key
    CLOUDINARY_API_SECRET=your-cloudinary-api-secret
-   GEMINI_API_KEY=your-gemini-api-key
+   GROQ_API_KEY=your-groq-api-key
+   # Optional: override the default models if Groq retires them
+   # GROQ_MODEL=openai/gpt-oss-120b
+   # GROQ_VISION_MODEL=qwen/qwen3.8-27b
    ```
 
 3. **Install dependencies** in all three folders:
@@ -104,6 +107,10 @@ up the database for you to create one.
 
 ## A note on the AI features
 
-The AI Care Guide and Report Summarizer both need a working `GEMINI_API_KEY`
-in `Backend/config/config.env`. Google's free tier is generous enough for
+The AI Care Guide and Report Summarizer both need a working `GROQ_API_KEY`
+in `Backend/config/config.env`. Groq's free tier is generous enough for
 normal use — you won't need to pay anything to try these out.
+
+PDF reports are read by extracting their text, so scanned (image-only) PDFs
+aren't supported — upload a photo or screenshot of those instead. Report
+images must be under 3MB and at least 32×32 pixels.

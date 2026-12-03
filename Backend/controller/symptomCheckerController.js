@@ -1,20 +1,18 @@
-import { GoogleGenAI } from "@google/genai";
 import { catchAsyncErrors } from "../middlewares/catchAsyncErrors.js";
 import ErrorHandler from "../middlewares/errorMiddleware.js";
 import { User } from "../models/userSchema.js";
-
-const stripJsonFences = (text) => {
-  const trimmed = text.trim();
-  const fenceMatch = trimmed.match(/^```(?:json)?\s*([\s\S]*?)\s*```$/i);
-  return fenceMatch ? fenceMatch[1] : trimmed;
-};
+import {
+  GROQ_TEXT_MODEL,
+  groqJsonChat,
+  stripJsonFences,
+} from "../utils/groqClient.js";
 
 export const askSymptomChecker = catchAsyncErrors(async (req, res, next) => {
   const { symptoms } = req.body;
   if (!symptoms || !symptoms.trim()) {
     return next(new ErrorHandler("Please describe your symptoms!", 400));
   }
-  if (!process.env.GEMINI_API_KEY) {
+  if (!process.env.GROQ_API_KEY) {
     return next(
       new ErrorHandler(
         "Symptom checker is not configured. Please select a department manually.",
@@ -64,45 +62,15 @@ Doctor directory: ${JSON.stringify(doctorDirectory)}
 
 Patient's described symptoms: "${symptoms.trim()}"`;
 
-  const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-
-  let aiResponse;
+  let aiText;
   try {
-    aiResponse = await ai.models.generateContent({
-      model: "gemini-3.6-flash",
-      systemInstruction,
-      contents: userContent,
-      config: {
-        responseMimeType: "application/json",
-        responseSchema: {
-          type: "object",
-          properties: {
-            department: { type: "string" },
-            recommendedDoctors: {
-              type: "array",
-              items: {
-                type: "object",
-                properties: {
-                  firstName: { type: "string" },
-                  lastName: { type: "string" },
-                },
-                required: ["firstName", "lastName"],
-              },
-            },
-            explanation: { type: "string" },
-            disclaimer: { type: "string" },
-          },
-          required: [
-            "department",
-            "recommendedDoctors",
-            "explanation",
-            "disclaimer",
-          ],
-        },
-      },
+    aiText = await groqJsonChat({
+      model: GROQ_TEXT_MODEL,
+      system: systemInstruction,
+      userContent,
     });
   } catch (error) {
-    console.error("Gemini API error:", error);
+    console.error("Groq API error:", error?.status, error?.message);
     return next(
       new ErrorHandler(
         "Symptom checker is temporarily unavailable. Please select a department manually.",
@@ -113,9 +81,9 @@ Patient's described symptoms: "${symptoms.trim()}"`;
 
   let parsed;
   try {
-    parsed = JSON.parse(stripJsonFences(aiResponse.text));
+    parsed = JSON.parse(stripJsonFences(aiText));
   } catch (error) {
-    console.error("Failed to parse Gemini response:", aiResponse.text);
+    console.error("Failed to parse Groq response:", aiText);
     return next(
       new ErrorHandler(
         "Couldn't understand the assistant's response. Please try rephrasing your symptoms.",

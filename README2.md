@@ -25,7 +25,7 @@
 
 | Layer | Choice | Why |
 |---|---|---|
-| AI Provider | Google Gemini API (`aistudio.google.com`) | Free tier, sufficient quality for this task |
+| AI Provider | Groq API (`console.groq.com`) | Free tier, fast responses, sufficient quality for this task |
 | Backend | Existing Express/Node backend | New route added to existing app |
 | Frontend | Existing React (patient-facing) app | New page/component added to existing app |
 
@@ -37,7 +37,7 @@
 3. Backend fetches the current doctor list (department, name, years of
    experience) from the database — the same data source the Appointment
    page already uses.
-4. Backend sends the patient's description + doctor list to the Gemini API
+4. Backend sends the patient's description + doctor list to the Groq API
    with instructions to:
    - Identify the most likely department from the app's existing
      department list only.
@@ -55,15 +55,15 @@
 
 - [x] Route: `Backend/router/symptomCheckerRouter.js`
 - [x] Controller: `Backend/controller/symptomCheckerController.js`
-- [x] Gemini API key stored in `Backend/config/config.env`
-      (`GEMINI_API_KEY`)
+- [x] Groq API key stored in `Backend/config/config.env`
+      (`GROQ_API_KEY`)
 - [x] Fallback behavior if the AI call fails (ask patient to pick a
       department manually)
-- Uses `gemini-3.6-flash` with `config.responseMimeType: "application/json"`
-  + `responseSchema` (structured output) rather than relying on prompt
-  instructions alone — the model ignored a "reply with JSON only" text
-  instruction during testing and wrote formatted prose instead, so the
-  schema-enforced mode is required, not optional.
+- Uses Groq's `openai/gpt-oss-120b` (override with `GROQ_MODEL`) with
+  `response_format: { type: "json_object" }` (JSON mode) plus the exact JSON
+  shape spelled out in the system prompt. The response is still parsed
+  defensively, and any department/doctor not in the real data is dropped.
+- Shared Groq client lives in `Backend/utils/groqClient.js`.
 
 ## 6. New Frontend Pieces
 
@@ -75,7 +75,7 @@
 
 ## 7. Cost
 
-- Gemini free tier is expected to cover all student-project usage
+- Groq free tier is expected to cover all student-project usage
   (development, testing, and demo day) at **₹0**.
 - If usage ever exceeds the free tier's rate limits, cost is pay-per-use
   (a few paisa per request) — not a concern at this project's scale.
@@ -89,8 +89,8 @@
 ## 9. Status
 
 - [x] Feature discussed and scoped
-- [x] Gemini API key obtained
+- [x] Groq API key obtained
 - [x] Backend route implemented
 - [x] Frontend page implemented
-- [x] End-to-end tested (real DB doctors + real Gemini call, verified
+- [x] End-to-end tested (real DB doctors + real AI call, verified
       department/doctor matching against actual data)

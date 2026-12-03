@@ -23,13 +23,13 @@ flowchart TD
 
     PHome --> CareGuide[AI Care Guide]
     CareGuide --> Symptoms[Describe Symptoms]
-    Symptoms --> GeminiRec[Gemini Suggests Department + Doctor]
-    GeminiRec -.-> Book
+    Symptoms --> AIRec[AI Suggests Department + Doctor]
+    AIRec -.-> Book
 
     PHome --> ReportSum[AI Report Summarizer]
     ReportSum --> Upload[Upload Report File]
-    Upload --> GeminiSum[Gemini Summarizes + Flags Values]
-    GeminiSum --> ReportHistory[Saved to Report History]
+    Upload --> AISum[AI Summarizes + Flags Values]
+    AISum --> ReportHistory[Saved to Report History]
 
     PHome --> PDash[Patient Dashboard]
     PDash --> Pending
@@ -52,8 +52,8 @@ flowchart TD
     Visited --> Backend
     AddDoc --> Backend
     ReportHistory --> Backend
-    GeminiRec --> Backend
-    GeminiSum --> Backend
+    AIRec --> Backend
+    AISum --> Backend
 ```
 
 ## 1. System Architecture
@@ -69,7 +69,7 @@ flowchart LR
     DASH -->|REST API calls| BE
 
     BE --> DB[(MongoDB)]
-    BE --> AI["Google Gemini\n(AI Care Guide + Report Summarizer)"]
+    BE --> AI["Groq AI\n(AI Care Guide + Report Summarizer)"]
     BE --> CLOUD["Cloudinary\n(doctor photos)"]
 ```
 
@@ -88,12 +88,12 @@ flowchart TD
 
     D --> H[AI Care Guide]
     H --> I[Describe Symptoms in Own Words]
-    I --> J[Gemini Suggests Department + Doctor]
+    I --> J[AI Suggests Department + Doctor]
     J -.->|Book from suggestion| E
 
     D --> K[AI Report Summarizer]
     K --> L[Upload Lab Report / Prescription]
-    L --> M[Gemini Summarizes + Flags Abnormal Values]
+    L --> M[AI Summarizes + Flags Abnormal Values]
     M --> N[Saved to Report History]
 
     D --> O[Patient Dashboard]
@@ -139,14 +139,14 @@ flowchart LR
     U([Patient]) --> Q[Submits symptoms or uploads a report]
     Q --> BE[Backend]
     BE --> DOC[(Real doctor list\nfrom MongoDB)]
-    BE --> GEM[Gemini AI]
+    BE --> GEM[Groq AI]
     DOC --> GEM
     GEM -->|Structured JSON response| BE
     BE -->|Recommendation or Summary| U
     BE -->|Saves result| DB[(MongoDB)]
 ```
 
-Both AI features follow the same pattern: the backend hands Gemini the
+Both AI features follow the same pattern: the backend hands the AI model the
 patient's input **plus real data already in the database** (the actual doctor
 list), so the AI can only recommend doctors and departments that genuinely
 exist — it never makes anything up.
